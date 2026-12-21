@@ -1,0 +1,15 @@
+.main-window {
+    width: 700px;
+    height: 300px;
+}
+
+.center {
+    display: flex;
+    justify-content: center;
+}
+
+.background {
+    background-image: url('asadal_stock_2.jpg');
+    background-size: cover ;
+    background-repeat: no-repeat;
+}
