@@ -1,6 +1,6 @@
 .main-window {
     width: 700px;
-    height: 300px;
+    /* height: 300px; */
 }
 
 .center {
@@ -10,6 +10,118 @@
 
 .background {
     background-image: url('asadal_stock_2.jpg');
-    background-size: cover ;
+    background-size: cover;
     background-repeat: no-repeat;
+}
+
+footer,
+footer.title-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 50px;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    box-sizing: border-box;
+    padding: 4px 6px;
+}
+
+.left-side {
+    display: flex;
+    align-items: stretch;
+    flex: 1 1 auto;
+    height: 100%;
+    min-width: 0;
+    /* background-color: #34da34; */
+}
+
+.left-side #start-button {
+    flex: 0 0 auto;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    font-size: 2rem;
+    padding-inline: 1rem;
+    background-color: #c5c1c1;
+    border: 1px solid #8b8c8b;
+    border-radius: 0;
+}
+
+.left-side ul {
+    list-style: none;
+    display: flex;
+    flex: 1 1 auto;
+    align-items: stretch;
+    height: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    /* background-color: #ef5e5e; */
+}
+
+.left-side ul li {
+    display: flex;
+    align-items: stretch;
+    flex: 1 1 0;
+    height: 100%;
+    min-width: 0;
+    background-color: #d17124;
+}
+
+.left-side ul li button {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    min-width: 0;
+    margin: 0;
+    padding-inline: 0.5rem;
+    font-size: 1.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    background: #046467;
+    color: white;
+    border: 1px solid #013a3c;
+    border-radius: 0;
+    text-align: left;
+}
+
+#date-time-section {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: stretch;
+    height: 100%;
+    min-width: 0;
+}
+
+#date-time-section button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0 0.75rem;
+    font-size: 1rem;
+    line-height: 1.1;
+    background-color: #ef5e5e;
+    border: 1px solid #8b8c8b;
+    border-radius: 0;
+}
+
+#taskbar-time {
+    font-size: 0.95rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+#taskbar-date {
+    font-size: 0.75rem;
+    white-space: nowrap;
 }

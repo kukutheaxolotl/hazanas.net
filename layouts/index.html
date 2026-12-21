@@ -13,7 +13,7 @@
 </head>
 <body class="background">
   <main class="center">
-    <div class="window glass main-window active" >
+    <div class="window glass main-window active" style="max-width: 100%; margin: 0 1.5em; --w7-w-bg: #00d007;" >
       <div class="title-bar">
         <div class="title-bar-text">{{ "Blog" }}</div>
         <div class="title-bar-controls">
@@ -22,9 +22,11 @@
           <button aria-label="Close"></button>
         </div>
       </div>
-      <!-- <div class="window-body">
-        <h1>Welcome to My Website</h1>
-      </div> -->
+      <div class="window-body center">
+        <h1>Welcome to My Website, wip
+          <span class="loader animate" aria-label="Processing your request"></span>
+        </h1>
+      </div>
       <!-- <div>
         <button>Click me</button>
         <button class="default">OK</button>
@@ -32,5 +34,39 @@
       </div> -->
     </div>
   </main>
+  <footer class="title-bar glass active">
+    <div class="left-side">
+      <button id="start-button" type="button">Start</button>
+      <ul>
+        <!-- <li><button type="button">App 1</button></li>
+        <li><button type="button">App 2</button></li>
+        <li><button type="button">App 3</button></li>
+        <li><button type="button">App 4</button></li>
+        <li><button type="button">App 5</button></li> -->
+      </ul>
+    </div>
+    <div id="date-time-section">
+      <button id="date-time-button" type="button" aria-label="Date and time">
+        <span id="taskbar-time">--:--:--</span>
+        <span id="taskbar-date">--/--/----</span>
+      </button>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      const timeEl = document.getElementById("taskbar-time");
+      const dateEl = document.getElementById("taskbar-date");
+      const pad = (value) => String(value).padStart(2, "0");
+
+      function updateDateTime() {
+        const now = new Date();
+        timeEl.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+        dateEl.textContent = `${pad(now.getDate())}-${pad(now.getMonth() + 1)}-${now.getFullYear()}`;
+      }
+
+      updateDateTime();
+      setInterval(updateDateTime, 1000);
+    })();
+  </script>
 </body>
 </html>
