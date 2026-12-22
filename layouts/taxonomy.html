@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ .Title }} | {{ site.Title }}</title>
+  {{ with resources.Get "7.css" }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}">
+  {{ end }}
+  {{ with resources.Get "style.css" }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}">
+  {{ end }}
+</head>
+<body class="background">
+  <main class="center">
+    <div class="window glass main-window active" style="max-width: 100%; margin: 0 1.5em; --w7-w-bg: #00d007;">
+      <div class="title-bar">
+        <div class="title-bar-text">{{ .Title }}</div>
+        <div class="title-bar-controls">
+          <button aria-label="Minimize"></button>
+          <button aria-label="Maximize"></button>
+          <button aria-label="Close"></button>
+        </div>
+      </div>
+      <div class="window-body">
+        <h1>{{ .Title }}</h1>
+        {{ .Content }}
+        {{ with .Pages }}
+          <ul>
+            {{ range . }}
+              <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+            {{ end }}
+          </ul>
+        {{ else }}
+          <p>No terms yet.</p>
+        {{ end }}
+        <p><a href="{{ site.Home.RelPermalink }}">Back to home</a></p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

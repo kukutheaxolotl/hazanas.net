@@ -15,7 +15,8 @@
 }
 
 footer,
-footer.title-bar {
+footer.title-bar,
+footer.window {
     position: fixed;
     left: 0;
     right: 0;
@@ -28,27 +29,47 @@ footer.title-bar {
     flex-wrap: nowrap;
     box-sizing: border-box;
     padding: 4px 6px;
+    gap: 12px;
 }
 
 .left-side {
     display: flex;
     align-items: stretch;
+    gap: 8px;
     flex: 1 1 auto;
     height: 100%;
     min-width: 0;
-    /* background-color: #34da34; */
 }
 
-.left-side #start-button {
+footer.taskbar button::before,
+footer.taskbar button::after {
+    content: none !important;
+    display: none;
+}
+
+footer.taskbar button {
+    animation: none;
+    color: #fff;
+    font-family: var(--w7-font);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .95), 0 0 4px rgba(0, 0, 0, .6);
+}
+
+footer.taskbar .left-side #start-button {
+    position: relative;
     flex: 0 0 auto;
-    height: 100%;
+    align-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    height: calc(100% - 6px);
+    min-width: 72px;
     min-height: 0;
     margin: 0;
-    font-size: 2rem;
-    padding-inline: 1rem;
-    background-color: #c5c1c1;
-    border: 1px solid #8b8c8b;
-    border-radius: 0;
+    padding: 0 16px;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1;
 }
 
 .left-side ul {
@@ -56,46 +77,99 @@ footer.title-bar {
     display: flex;
     flex: 1 1 auto;
     align-items: stretch;
+    gap: 2px;
     height: 100%;
     min-width: 0;
     margin: 0;
     padding: 0;
-    /* background-color: #ef5e5e; */
 }
 
 .left-side ul li {
     display: flex;
-    align-items: stretch;
-    flex: 1 1 0;
+    align-items: center;
+    flex: 0 1 160px;
+    max-width: 160px;
     height: 100%;
     min-width: 0;
-    background-color: #d17124;
+    padding: 3px 0;
+    box-sizing: border-box;
+    background: transparent;
 }
 
-.left-side ul li button {
+footer.taskbar .left-side ul li button {
     width: 100%;
     height: 100%;
     min-height: 0;
     min-width: 0;
     margin: 0;
-    padding-inline: 0.5rem;
-    font-size: 1.5rem;
+    padding: 0 10px;
+    font-size: .95rem;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    background: #046467;
-    color: white;
-    border: 1px solid #013a3c;
-    border-radius: 0;
     text-align: left;
+}
+
+footer.taskbar .left-side #start-button,
+footer.taskbar .left-side ul li button {
+    border: 1px solid rgba(255, 255, 255, .28);
+    border-bottom-color: rgba(0, 0, 0, .45);
+    border-radius: 3px;
+    background:
+        linear-gradient(to bottom,
+            rgba(255, 255, 255, .38) 0%,
+            rgba(255, 255, 255, .18) 44%,
+            rgba(255, 255, 255, .05) 50%,
+            rgba(255, 255, 255, .16) 51%,
+            rgba(255, 255, 255, .08) 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .55),
+        inset 0 -1px 0 rgba(0, 0, 0, .25),
+        0 1px 1px rgba(0, 0, 0, .35);
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+
+footer.taskbar .left-side #start-button:hover,
+footer.taskbar .left-side ul li button:hover {
+    border-color: rgba(210, 238, 255, .75);
+    border-bottom-color: rgba(120, 190, 240, .65);
+    background:
+        linear-gradient(to bottom,
+            rgba(235, 248, 255, .52) 0%,
+            rgba(170, 220, 255, .28) 44%,
+            rgba(120, 195, 255, .18) 50%,
+            rgba(180, 225, 255, .30) 51%,
+            rgba(140, 205, 255, .22) 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .85),
+        inset 0 -1px 0 rgba(0, 0, 0, .15),
+        0 0 8px rgba(125, 205, 255, .65);
+}
+
+footer.taskbar .left-side #start-button:active,
+footer.taskbar .left-side ul li button:active,
+footer.taskbar .left-side ul li button.active {
+    border-color: rgba(255, 255, 255, .55);
+    background:
+        linear-gradient(to bottom,
+            rgba(255, 255, 255, .18) 0%,
+            rgba(255, 255, 255, .10) 48%,
+            rgba(190, 230, 255, .20) 50%,
+            rgba(220, 245, 255, .30) 100%);
+    box-shadow:
+        inset 0 1px 3px rgba(0, 0, 0, .38),
+        inset 0 0 0 1px rgba(255, 255, 255, .30),
+        0 0 6px rgba(140, 210, 255, .45);
 }
 
 #date-time-section {
     flex: 0 0 auto;
     display: flex;
-    align-items: stretch;
+    align-items: center;
     height: 100%;
     min-width: 0;
+    padding: 0 2px;
 }
 
 #date-time-section button {
@@ -103,25 +177,65 @@ footer.title-bar {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2px;
-    height: 100%;
+    gap: 1px;
+    height: calc(100% - 4px);
+    min-width: 0;
     min-height: 0;
     margin: 0;
-    padding: 0 0.75rem;
+    padding: 0 10px;
     font-size: 1rem;
     line-height: 1.1;
-    background-color: #ef5e5e;
-    border: 1px solid #8b8c8b;
-    border-radius: 0;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    background: transparent;
+    box-shadow: none;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+
+#date-time-section button:hover {
+    border-color: rgba(255, 255, 255, .35);
+    background:
+        linear-gradient(to bottom,
+            rgba(255, 255, 255, .32) 0%,
+            rgba(255, 255, 255, .14) 48%,
+            rgba(255, 255, 255, .06) 50%,
+            rgba(255, 255, 255, .16) 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .45),
+        0 0 6px rgba(120, 200, 255, .35);
+}
+
+#date-time-section button:active {
+    border-color: rgba(255, 255, 255, .28);
+    background:
+        linear-gradient(to bottom,
+            rgba(0, 0, 0, .15) 0%,
+            rgba(255, 255, 255, .12) 100%);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, .4);
+}
+
+footer.taskbar button:focus {
+    animation: none;
+}
+
+footer.taskbar button:focus-visible {
+    outline: 1px solid rgba(255, 255, 255, .85);
+    outline-offset: -2px;
+    animation: none;
+}
+
+footer.taskbar .left-side #start-button:focus-visible {
+    outline-offset: 2px;
 }
 
 #taskbar-time {
-    font-size: 0.95rem;
+    font-size: .9rem;
     font-weight: 600;
     white-space: nowrap;
 }
 
 #taskbar-date {
-    font-size: 0.75rem;
+    font-size: .72rem;
     white-space: nowrap;
 }
